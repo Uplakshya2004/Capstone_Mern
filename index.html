@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NoteFlow - Smart Notes Maker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="navbar">
+  <div class="logo">✦ NoteFlow</div>
+  <div class="nav-right"><button id="themeBtn" class="icon-btn" aria-label="Toggle theme">🌙</button><span class="profile">U</span></div>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h3>MENU</h3>
+    <button class="nav-item active" data-view="dashboard">🏠 Dashboard</button>
+    <button class="nav-item" data-view="all">📚 All Notes</button>
+    <button class="nav-item" data-view="pinned">📌 Pinned Notes</button>
+    <button class="nav-item" data-view="quiz">🧠 Quiz Mode</button>
+    <div class="sidebar-bottom"><p>YOUR LEARNING SPACE</p><div class="side-card"><h4>Stay organized!</h4><p>Save your knowledge and learn smarter every day.</p></div></div>
+  </aside>
+  <main class="main">
+    <section class="welcome"><div><p class="muted">YOUR PERSONAL STUDY SPACE</p><h1>Welcome to NoteFlow 👋</h1><p>Organize your notes. Highlight important topics. Learn smarter.</p></div><button class="primary-btn" id="newNoteBtn">＋ Create New Note</button></section>
+    <section class="stats">
+      <div class="stat-card"><span>📚 Total Notes</span><h2 id="totalNotes">0</h2></div>
+      <div class="stat-card"><span>📌 Pinned Notes</span><h2 id="pinnedNotes">0</h2></div>
+      <div class="stat-card"><span>🧠 Quiz Questions</span><h2 id="totalQuestions">0</h2></div>
+    </section>
+    <section id="dashboardView">
+      <div class="section-heading"><div><h2>My Notes</h2><p class="muted">Your latest learning materials</p></div><input id="searchInput" placeholder="🔍 Search your notes..."></div>
+      <div id="notesGrid" class="notes-grid"></div>
+    </section>
+    <section id="editorView" class="hidden">
+      <div class="section-heading"><div><h2 id="editorHeading">Create New Note</h2><p class="muted">Write and organize your knowledge.</p></div><button class="secondary-btn" id="backBtn">← Back</button></div>
+      <div class="editor-card">
+        <label for="noteTitle">Note Title</label><input id="noteTitle" placeholder="Enter your note title">
+        <label for="noteSubject">Subject</label><input id="noteSubject" placeholder="e.g. JavaScript, Python, DBMS">
+        <label for="noteContent">Note Content</label><textarea id="noteContent" rows="12" placeholder="Write your notes here..."></textarea>
+        <div class="editor-actions"><label class="upload-btn">📎 Upload TXT / MD<input type="file" id="fileInput" accept=".txt,.md,text/plain,text/markdown" hidden></label><button class="primary-btn" id="highlightBtn">✨ Highlight Topics</button><button class="primary-btn" id="saveBtn">Save Note</button></div>
+        <div class="preview-box"><h3>Important Topics Preview</h3><div id="highlightPreview">Your important topics will appear here.</div></div>
+      </div>
+    </section>
+    <section id="quizView" class="hidden"><div class="section-heading"><div><h2>🧠 Quiz Mode</h2><p class="muted">Test your knowledge using your saved notes.</p></div></div><div class="quiz-card"><label for="quizNoteSelect">Select a note</label><select id="quizNoteSelect"></select><button class="primary-btn" id="generateQuiz">Generate Quiz</button><div id="quizArea"></div></div></section>
+  </main>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
